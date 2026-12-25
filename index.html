@@ -2,763 +2,473 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Housam | CS @ CSUF</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link rel="icon" type="image/png" href="pokeballico.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="pokeballico.png" />
   <style>
     :root {
-       --bg: #080d1a;
-       --surface: #0d1525;
-       --border: #1a2540;
-       --accent: #e8eaf6;
-       --accent2: #4d9fff;
-       --text: #FFFFFF;
-       --muted: #b0b0b0;
-       --font-body: 'DM Sans', sans-serif;
-       --font-mono: 'DM Mono', monospace;
+      --bg: #0C0E10;
+      --surface: #121519;
+      --surface-2: #191D23;
+      --border: #252B33;
+      --border-bright: #46505E;
+      --text: #F2F4F7;
+      --muted: #8B93A0;
+      --accent: #C8FF2E;
+      --accent-hover: #D8FF66;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --r: 2px;
+      --r-btn: 6px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(37, 43, 51, 0.32) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 43, 51, 0.32) 1px, transparent 1px);
+      background-size: 64px 64px;
       color: var(--text);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* NAV */
+    a {
+      color: inherit;
+    }
+
+    .frame {
+      max-width: 1320px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: rgba(12, 14, 16, 0.8);
+    }
+
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+      position: sticky;
+      top: 0;
       z-index: 100;
-      background: #1a1a1a;
+      height: 58px;
+      background: rgba(12, 14, 16, 0);
+      border-bottom: 1px solid transparent;
+      transition:
+        background-color 280ms var(--ease),
+        border-color 280ms var(--ease),
+        backdrop-filter 280ms var(--ease);
+    }
+
+    nav.scrolled {
+      background: rgba(12, 14, 16, 0.82);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-bar {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
       padding: 0 2rem;
-      height: 60px;
-      display: flex;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
+      gap: 2rem;
     }
 
     .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
       font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       text-decoration: none;
-      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
     }
 
     .nav-links {
       display: flex;
+      justify-content: center;
       gap: 2rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    /* CONTAINER */
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    /* SECTIONS */
-    section { padding: 6rem 0; }
-
-    .section-label {
+      position: relative;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.12em;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 3rem;
-      color: var(--text);
-    }
-
-    /* HERO */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: 60px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #414040;
-      border-radius: 99px;
-      padding: 0.3rem 0.9rem;
-      font-size: 0.75rem;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      font-family: var(--font-mono);
-      margin-bottom: 1.5rem;
-      width: fit-content;
-    }
-
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .hero-name {
-      font-size: clamp(3.5rem, 9vw, 6rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--text);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-name span {
-      color: var(--accent2);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: #ffffff !important;  
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-dark {
-      display: inline-block;
-      background: #17335f;
-      color: #ffffff;
-      padding: 0.7rem 1.5rem;
-      font-size: 0.85rem;
-      font-weight: 500;
       text-decoration: none;
-      border-radius: 6px;
-      transition: opacity 0.2s;
+      padding: 0.3rem 0;
+      transition: color 200ms var(--ease);
     }
 
-    .btn-dark:hover { opacity: 0.8; }
-
-    .btn-outline {
-      display: inline-block;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.7rem 1.5rem;
-      font-size: 0.85rem;
-      text-decoration: none;
-      border-radius: 6px;
-      transition: border-color 0.2s, color 0.2s;
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
     }
 
-    .btn-outline:hover {
-      border-color: var(--text);
+    .nav-links a:hover {
       color: var(--text);
     }
 
-    /* ABOUT */
-    #about { border-bottom: 1px solid var(--border); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 4rem;
-      align-items: start;
+    .nav-links a:hover::after {
+      transform: scaleX(1);
     }
 
-    .about-text p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-      font-weight: 300;
-    }
-
-    .about-text p strong { color: var(--text); font-weight: 500; }
-
-    .about-info {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.8rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.83rem;
-    }
-
-    .info-row:last-child { border-bottom: none; }
-
-    .info-label { color: var(--muted); }
-
-    .info-value {
-      color: var(--text);
-      font-weight: 500;
-      text-align: right;
-    }
-
-    /* PROJECTS */
-    #projects { border-bottom: 1px solid var(--border); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-
-    .project-card:hover {
-      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-      transform: translateY(-2px);
-    }
-
-    .project-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.25rem;
-    }
-
-    .project-number {
+    .nav-loc {
       font-family: var(--font-mono);
       font-size: 0.7rem;
       color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .project-links {
+    .section-band {
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .band-header {
       display: flex;
-      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    .project-link {
-      font-size: 0.75rem;
+    .band-header .idx {
+      color: var(--accent);
+    }
+
+    .band-header .meta {
       color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
     }
 
-    .project-link:hover { color: var(--accent2); }
-
-    .project-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
+    #hero {
+      min-height: calc(100vh - 58px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .project-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 300;
+    .hero-top {
+      padding: 4.5rem 2rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+      align-items: end;
       flex: 1;
     }
 
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.25rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 0.2rem 0.55rem;
-      background: #0d2045;
-      color: #8899bb;
-      border-radius: 4px;
-    }
-
-    .tag.blue {
-      background: #0d2045;
-      color: #4d9fff;
-    }
-
-    .project-card.placeholder {
-      border-style: dashed;
-      align-items: center;
-      justify-content: center;
-      min-height: 160px;
-      opacity: 0.4;
-    }
-
-    .project-card.placeholder p {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-family: var(--font-mono);
-    }
-
-    /* EDUCATION */
-    #education { border-bottom: 1px solid var(--border); }
-
-    .edu-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: start;
-      gap: 2rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .edu-item:last-child { border-bottom: none; }
-
-    .edu-school {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-
-    .edu-degree {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 0.75rem;
-    }
-
-    .edu-courses {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .edu-date {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* SKILLS */
-    #skills { border-bottom: 1px solid var(--border); }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 1rem;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-    }
-
-    .skill-card h3 {
-      font-size: 0.7rem;
-      font-family: var(--font-mono);
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .skill-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .skill-list li {
-      font-size: 0.85rem;
-      color: var(--text);
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .skill-list li::before {
-      content: '';
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--border);
-      flex-shrink: 0;
-    }
-
-    /* CONTACT */
-    #contact { text-align: center; }
-
-    .contact-big {
-      font-size: clamp(1.25rem, 3vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .contact-sub {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 2rem;
-    }
-
-    .contact-email {
+    .status-tag {
       display: inline-block;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--accent2);
-      text-decoration: none;
-      border-bottom: 1px solid #dbeafe;
-      padding-bottom: 2px;
-      transition: border-color 0.2s;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 0.35rem 0.75rem;
+      background: var(--surface);
       margin-bottom: 2rem;
     }
 
-    .contact-email:hover { border-color: var(--accent2); }
-
-    .contact-links {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.75rem, 15vw, 12.25rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.86;
+      letter-spacing: -0.02em;
     }
 
-    .contact-links a {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: none;
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-right: 0.04em;
+    }
+
+    .line-inner {
+      display: block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 760ms var(--ease),
+        opacity 520ms var(--ease);
+      will-change: transform, opacity;
+    }
+
+    .hero-ready .line-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-ready .line-mask:nth-child(2) .line-inner {
+      transition-delay: 55ms;
+    }
+
+    .hero-side-note {
+      border-left: 1px solid var(--border);
+      padding-left: 1.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .hero-sub {
       font-family: var(--font-mono);
-      transition: color 0.2s;
-    }
-
-    .contact-links a:hover { color: var(--text); }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 0;
-      text-align: center;
-    }
-
-    footer p {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    /* ANIMATIONS */
-    .fade-up {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
       opacity: 0;
       transform: translateY(16px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transition:
+        transform 620ms var(--ease) 80ms,
+        opacity 620ms var(--ease) 80ms;
+      will-change: transform, opacity;
     }
 
-    .fade-up.visible {
+    .hero-ready .hero-sub {
       opacity: 1;
       transform: translateY(0);
     }
 
-    @media (max-width: 640px) {
-      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .nav-links { display: none; }
-      .hero-name { font-size: 3rem; }
+    .hero-cta-wrap {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        transform 620ms var(--ease) 160ms,
+        opacity 620ms var(--ease) 160ms;
+      will-change: transform, opacity;
     }
-  </style>
-</head>
-<body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#hero" class="nav-brand">HousamCS.</a>
-    <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#education">education</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-  </nav>
+    .hero-ready .hero-cta-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="container">
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--accent);
+      color: #0C0E10;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      padding: 0.55rem 0.6rem 0.55rem 1.25rem;
+      border: 1px solid var(--accent);
+      border-radius: var(--r-btn);
+      transition:
+        transform 150ms var(--ease),
+        background-color 220ms var(--ease),
+        border-color 220ms var(--ease);
+    }
 
-      <div class="hero-tag fade-up">
-        <span class="hero-dot"></span>
-        open to internships
-      </div>
+    .btn-primary .btn-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      background: #0C0E10;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: transform 240ms var(--ease);
+    }
 
-      <h1 class="hero-name fade-up">
-        Housam<br/><span>CS.</span>
-      </h1>
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
 
-      <p class="hero-sub fade-up">
-        CS student at CSUF • Cybersecurity
-      </p>
+    .btn-primary:hover .btn-icon {
+      transform: translate(2px, 2px);
+    }
 
-      <div class="hero-buttons fade-up">
-        <a href="#projects" class="btn-dark">see my work</a>
-      </div>
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
 
-    </div>
-  </section>
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <p class="section-label">01 — about</p>
-      <h2 class="section-title">who i am</h2>
+    .strip-cell {
+      padding: 1.25rem 2rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
 
-      <div class="about-grid">
-        <div class="about-text fade-up">
-          <p>
-            I'm a <strong>CS student at Cal State Fullerton</strong>
-            with a concentration in <strong>cybersecurity</strong>. I am currently a part of <strong>
-            Offensive Security Society(OSS). </strong> This is a cybersecurity group at CSUF. Throughout my years here, I will be participating in
-            workshops such as:
-            <strong> Red Team | Blue Team | Infrastructure</strong>
-          </p>
-          <p>
-            I'm working toward <strong>Security+</strong> and building hands-on
-            skills through platforms like TryHackMe, OverTheWire, and HackTheBox. Outside of
-            school I enjoy gaming, helping my friends out with a minecraft server, and building things that are beneficial to not only me 
-            but other people too.
-          <p>This site is a record of my progress. Feel free to check back as it grows.</p>
-        </div>
+    .strip-cell:last-child {
+      border-right: none;
+    }
 
-        <div class="about-info fade-up">
-          <div class="info-row">
-            <span class="info-label">status</span>
-            <span class="info-value">student @ CSUF</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">focus</span>
-            <span class="info-value">cybersecurity</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">learning</span>
-            <span class="info-value">Red Teaming | Blue Teaming | Infrastructure | CompSci</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">location</span>
-            <span class="info-value">Southern California</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    .strip-k {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <p class="section-label">02 — projects</p>
-      <h2 class="section-title">things i've built</h2>
+    .strip-v {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
 
-      <div class="projects-grid">
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+    }
 
-        <!-- PROJECT 001: WorthIt -->
-        <div class="project-card fade-up">
-          <div class="project-card-top">
-            <span class="project-number">001</span>
-            <div class="project-links">
-              <a href="https://worthitdegree.com" target="_blank" class="project-link">live ↗</a>
-            </div>
-          </div>
-          <h3 class="project-name">WorthIt</h3>
-          <p class="project-desc">
-            A full stack web app that tells you if a degree is actually worth it. Enter your major, target job, school, cost, and state, then get an AI-generated verdict plus a ranked list of real schools split into reach schools and solid options.
-          </p>
-          <div class="project-tags">
-            <span class="tag blue">Flask</span>
-            <span class="tag">Python</span>
-            <span class="tag">Groq/Llama</span>
-            <span class="tag">REST API</span>
-            <span class="tag">Render</span>
-          </div>
-        </div>
+    .about-prose {
+      padding: 3.5rem 2rem;
+      border-right: 1px solid var(--border);
+    }
 
-        <!-- PROJECT 002: CrazyCobbbleSMP -->
-        <div class="project-card fade-up">
-          <div class="project-card-top">
-            <span class="project-number">002</span>
-            <div class="project-links">
-              <a href="https://crazycobblesmp.com" target="_blank" class="project-link">live ↗</a>
-            </div>
-          </div>
-          <h3 class="project-name">CrazyCobbleSMP</h3>
-          <p class="project-desc">
-            Landing page for a Cobblemon Minecraft SMP. Covers the community, how to join the Discord, and date/time of tournaments.
-          </p>
-          <div class="project-tags">
-            <span class="tag blue">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-          </div>
-        </div>
+    .about-lead {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 2rem;
+      max-width: 680px;
+    }
 
-        <!-- PLACEHOLDER -->
-        <div class="project-card placeholder fade-up">
-          <p>coming soon</p>
-        </div>
+    .about-lead span {
+      color: var(--accent);
+    }
 
-      </div>
-    </div>
-  </section>
+    .about-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="container">
-      <p class="section-label">03 — education</p>
-      <h2 class="section-title">where i've learned</h2>
+    .about-body p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
 
-      <div class="fade-up">
-        <div class="edu-item">
-          <div>
-            <p class="edu-school">California State University, Fullerton</p>
-            <p class="edu-degree">B.S. Computer Science — Cybersecurity Concentration</p>
-            <div class="edu-courses">
-              <span class="tag">Calculus 2, Intro to Programming (C++)</span>
-            </div>
-          </div>
-          <span class="edu-date">2026 — 2030 (expected)</span>
-        </div>
+    .about-body strong {
+      color: var(--text);
+      font-weight: 600;
+    }
 
-        <div class="edu-item">
-          <div>
-            <p class="edu-school">International Polytechnic High School</p>
-            <p class="edu-degree">High School Diploma</p>
-            <div class="edu-courses">
-              <span class="tag">Calculus I</span>
-              <span class="tag">Discrete Math</span>
-            </div>
-          </div>
-          <span class="edu-date">2022 — 2026</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    .about-dossier {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+    }
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <p class="section-label">04 — skills</p>
-      <h2 class="section-title">what i work with</h2>
+    .dossier-row {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
 
-      <div class="skills-grid">
-        <div class="skill-card fade-up">
-          <h3>languages</h3>
-          <ul class="skill-list">
-            <li>C++</li>
-            <li>Python</li>
-            <li>HTML / CSS</li>
-          </ul>
-        </div>
-        <div class="skill-card fade-up">
-          <h3>tools</h3>
-          <ul class="skill-list">
-            <li>Git / GitHub</li>
-            <li>VS Code</li>
-            <li>Linux</li>
-          </ul>
-        </div>
-        <div class="skill-card fade-up">
-          <h3>security</h3>
-          <ul class="skill-list">
-            <li>HackTheBox</li>
-            <li>TryHackMe</li>
-            <li>Security+ (studying)</li>
-          </ul>
-        </div>
-        <div class="skill-card fade-up">
-          <h3>learning</h3>
-          <ul class="skill-list">
-            <li>Networking</li>
-            <li>Red Team</li>
-            <li>Bash</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+    .dossier-row:last-child {
+      border-bottom: none;
+      margin-top: auto;
+    }
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <p class="section-label">05 — contact</p>
-      <h2 class="section-title fade-up">get in touch</h2>
-      <p class="contact-big fade-up">Let's connect.</p>
-      <p class="contact-sub fade-up">Open to internships, projects, and people in the security space.</p>
-      <p>housam.nehme@gmail.com</p>
-      <div class="contact-links fade-up">
-        <a href="https://github.com/housam-nehme" target="_blank">github</a>
-        <a href="https://www.linkedin.com/in/housam-mohamad-ali-nehme-220696306/" target="_blank">linkedin</a>
-      </div>
-    </div>
-  </section>
+    .dossier-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
 
-  <footer>
-    <div class="container">
-      <p>designed & built by housam · housamcs.dev</p>
-    </div>
-  </footer>
+    .dossier-k {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
 
-  <script>
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
-    document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
-  </script>
+    .dossier-v {
+      font-size: 0.92rem;
+      color: var(--text);
+      font-weight: 500;
+    }
 
-</body>
-</html>
+    .projects-wrap {
+      padding: 3rem 2rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
 
+    .project-feature {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .project-offset-

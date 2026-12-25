@@ -21,6 +21,7 @@
       --accent-hover: #D8FF66;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
       --r: 2px;
       --r-btn: 6px;
     }
@@ -133,14 +134,16 @@
       background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 200ms var(--ease);
+      transition: transform 220ms var(--ease);
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--text);
     }
 
-    .nav-links a:hover::after {
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
       transform: scaleX(1);
     }
 
@@ -202,6 +205,17 @@
       padding: 0.35rem 0.75rem;
       background: var(--surface);
       margin-bottom: 2rem;
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transition:
+        clip-path 560ms var(--ease),
+        opacity 360ms var(--ease);
+      will-change: clip-path, opacity;
+    }
+
+    .hero-ready .status-tag {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
     }
 
     .hero-title {
@@ -292,8 +306,9 @@
       padding: 0.55rem 0.6rem 0.55rem 1.25rem;
       border: 1px solid var(--accent);
       border-radius: var(--r-btn);
+      will-change: transform;
       transition:
-        transform 150ms var(--ease),
+        transform 180ms var(--ease-snap),
         background-color 220ms var(--ease),
         border-color 220ms var(--ease);
     }
@@ -322,7 +337,7 @@
     }
 
     .btn-primary:active {
-      transform: scale(0.97);
+      transform: scale(0.96) !important;
     }
 
     .hero-strip {
@@ -337,11 +352,26 @@
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        transform 520ms var(--ease),
+        opacity 520ms var(--ease);
+      will-change: transform, opacity;
     }
 
     .strip-cell:last-child {
       border-right: none;
     }
+
+    .hero-ready .strip-cell {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-ready .strip-cell:nth-child(1) { transition-delay: 180ms; }
+    .hero-ready .strip-cell:nth-child(2) { transition-delay: 240ms; }
+    .hero-ready .strip-cell:nth-child(3) { transition-delay: 300ms; }
 
     .strip-k {
       font-size: 0.7rem;
@@ -412,6 +442,17 @@
       grid-template-columns: 36px 1fr;
       gap: 0.75rem;
       align-items: baseline;
+      opacity: 0;
+      transform: translateX(-14px);
+      transition:
+        transform 520ms var(--ease),
+        opacity 480ms var(--ease);
+      will-change: transform, opacity;
+    }
+
+    .dossier-row.revealed {
+      opacity: 1;
+      transform: translateX(0);
     }
 
     .dossier-row:last-child {
@@ -456,6 +497,16 @@
       border-radius: var(--r);
       background: var(--surface);
       overflow: hidden;
+      transition:
+        transform 280ms var(--ease),
+        border-color 250ms var(--ease);
+      will-change: transform;
+    }
+
+    .project-feature:hover,
+    .project-secondary:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
     }
 
     .project-offset-row {
@@ -489,6 +540,10 @@
       border-radius: var(--r);
       background: var(--surface);
       overflow: hidden;
+      transition:
+        transform 280ms var(--ease),
+        border-color 250ms var(--ease);
+      will-change: transform;
     }
 
     .project-media {
@@ -532,8 +587,8 @@
       object-fit: cover;
       object-position: center top;
       clip-path: inset(100% 0 0 0);
-      transition: clip-path 800ms var(--ease);
-      will-change: clip-path;
+      transition: clip-path 820ms var(--ease);
+      will-change: clip-path, transform;
     }
 
     .project-media.media-sprite {
@@ -666,7 +721,7 @@
     }
 
     .project-action:hover .action-arrow {
-      transform: translate(2px, -2px);
+      transform: translate(3px, -3px);
     }
 
     .project-action:active {
@@ -682,6 +737,17 @@
       display: grid;
       grid-template-columns: 220px 1.15fr 0.85fr;
       border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateX(-16px);
+      transition:
+        transform 580ms var(--ease),
+        opacity 520ms var(--ease);
+      will-change: transform, opacity;
+    }
+
+    .edu-row.revealed {
+      opacity: 1;
+      transform: translateX(0);
     }
 
     .edu-row:last-child {
@@ -748,6 +814,29 @@
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: scale(0.98);
+      transition:
+        clip-path 620ms var(--ease),
+        transform 620ms var(--ease),
+        opacity 420ms var(--ease),
+        border-color 250ms var(--ease);
+      will-change: clip-path, transform, opacity;
+    }
+
+    .skill-unit.revealed {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+
+    .skill-unit.revealed:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+      transition:
+        transform 240ms var(--ease) 0ms,
+        border-color 240ms var(--ease) 0ms;
     }
 
     .skill-head {
@@ -796,29 +885,6 @@
       font-size: 0.82rem;
     }
 
-    .bento-card {
-      opacity: 0;
-      transform: translateY(20px);
-      transition:
-        opacity 560ms var(--ease),
-        transform 560ms var(--ease),
-        border-color 250ms var(--ease);
-      will-change: transform, opacity;
-    }
-
-    .bento-card.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .bento-card.revealed:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-bright);
-      transition:
-        transform 250ms var(--ease) 0ms,
-        border-color 250ms var(--ease) 0ms;
-    }
-
     .contact-stage {
       padding: 4.5rem 2rem 3.5rem;
     }
@@ -830,6 +896,12 @@
       max-width: 520px;
     }
 
+    .contact-email-mask {
+      display: block;
+      overflow: hidden;
+      margin-bottom: 2.25rem;
+    }
+
     .contact-email-display {
       display: block;
       font-size: clamp(1.8rem, 4.8vw, 4.25rem);
@@ -838,9 +910,19 @@
       letter-spacing: -0.04em;
       text-decoration: none;
       color: var(--text);
-      margin-bottom: 2.25rem;
       word-break: break-all;
-      transition: color 200ms var(--ease);
+      transform: translateY(105%);
+      opacity: 0;
+      transition:
+        transform 700ms var(--ease),
+        opacity 500ms var(--ease),
+        color 200ms var(--ease);
+      will-change: transform, opacity;
+    }
+
+    .contact-email-display.revealed {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     .contact-email-display:hover {
@@ -868,11 +950,12 @@
       border: 1px solid var(--border);
       border-radius: var(--r-btn);
       cursor: pointer;
+      will-change: transform;
       transition:
         background-color 200ms var(--ease),
         border-color 200ms var(--ease),
         color 200ms var(--ease),
-        transform 150ms var(--ease);
+        transform 180ms var(--ease-snap);
     }
 
     .btn-ghost .ghost-arrow {
@@ -893,7 +976,12 @@
     }
 
     .btn-ghost:active {
-      transform: scale(0.97);
+      transform: scale(0.96) !important;
+    }
+
+    .btn-ghost.copied {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     footer {
@@ -1005,16 +1093,23 @@
         transition: none !important;
       }
 
+      .status-tag,
       .line-inner,
       .hero-sub,
       .hero-cta-wrap,
-      .bento-card {
+      .strip-cell,
+      .dossier-row,
+      .edu-row,
+      .skill-unit,
+      .contact-email-display {
         opacity: 1 !important;
         transform: none !important;
+        clip-path: none !important;
       }
 
       .project-media img {
         clip-path: none !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1050,7 +1145,7 @@
         <div class="hero-side-note">
           <p class="hero-sub">CS student at CSUF / Cybersecurity concentration</p>
           <div class="hero-cta-wrap">
-            <a href="#projects" class="btn-primary">
+            <a href="#projects" class="btn-primary" data-magnetic>
               <span>See my work</span>
               <span class="btn-icon" aria-hidden="true">↘</span>
             </a>
@@ -1097,28 +1192,28 @@
         </div>
 
         <div class="about-dossier">
-          <div class="dossier-row">
+          <div class="dossier-row" data-reveal>
             <span class="dossier-num">01</span>
             <div>
               <span class="dossier-k">Status</span>
               <span class="dossier-v">Student @ CSUF</span>
             </div>
           </div>
-          <div class="dossier-row">
+          <div class="dossier-row" data-reveal>
             <span class="dossier-num">02</span>
             <div>
               <span class="dossier-k">Focus</span>
               <span class="dossier-v">Cybersecurity</span>
             </div>
           </div>
-          <div class="dossier-row">
+          <div class="dossier-row" data-reveal>
             <span class="dossier-num">03</span>
             <div>
               <span class="dossier-k">Learning</span>
               <span class="dossier-v">Red Teaming | Blue Teaming | Infrastructure | CompSci</span>
             </div>
           </div>
-          <div class="dossier-row">
+          <div class="dossier-row" data-reveal>
             <span class="dossier-num">04</span>
             <div>
               <span class="dossier-k">Location</span>
@@ -1136,264 +1231,4 @@
       </div>
 
       <div class="projects-wrap">
-        <article class="project-feature bento-card">
-          <div class="project-media" data-wipe>
-            <img src="WorthItPic.png" alt="WorthIt web application screenshot" />
-          </div>
-          <div class="project-panel">
-            <div class="project-panel-body">
-              <div class="project-id-row">
-                <span class="project-big-num">001</span>
-                <span class="project-type">Full Stack Web App</span>
-              </div>
-              <h3 class="project-name">WorthIt</h3>
-              <p class="project-desc">
-                A full stack web app that tells you if a degree is actually worth it. Enter your major, target job, school, cost, and state, then get an AI-generated verdict plus a ranked list of real schools split into reach schools and solid options.
-              </p>
-              <div class="tag-row">
-                <span class="tag accent">Flask</span>
-                <span class="tag">Python</span>
-                <span class="tag">Groq/Llama</span>
-                <span class="tag">REST API</span>
-                <span class="tag">Render</span>
-              </div>
-            </div>
-            <div class="project-action-wrap">
-              <a href="https://worthitdegree.com" target="_blank" rel="noopener noreferrer" class="project-action">
-                <span>worthitdegree.com</span>
-                <span class="action-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <div class="project-offset-row">
-          <div class="offset-rail">
-            <strong>002 / Web</strong>
-            Community site &amp; tournament schedule for a Cobblemon SMP.
-          </div>
-
-          <article class="project-secondary bento-card">
-            <div class="project-media media-sprite" data-wipe>
-              <img src="sunflora.png" alt="CrazyCobbleSMP Sunflora sprite" />
-            </div>
-            <div class="project-panel">
-              <div class="project-panel-body">
-                <div class="project-id-row">
-                  <span class="project-big-num">002</span>
-                  <span class="project-type">Landing Page</span>
-                </div>
-                <h3 class="project-name">CrazyCobbleSMP</h3>
-                <p class="project-desc">
-                  Landing page for a Cobblemon Minecraft SMP. Covers the community, how to join the Discord, and date/time of tournaments.
-                </p>
-                <div class="tag-row">
-                  <span class="tag accent">HTML</span>
-                  <span class="tag">CSS</span>
-                  <span class="tag">JavaScript</span>
-                </div>
-              </div>
-              <div class="project-action-wrap">
-                <a href="https://crazycobblesmp.com" target="_blank" rel="noopener noreferrer" class="project-action">
-                  <span>crazycobblesmp.com</span>
-                  <span class="action-arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="section-band">
-      <div class="band-header">
-        <span class="idx">03 / Education</span>
-        <span class="meta">Where I've learned</span>
-      </div>
-
-      <div class="edu-ledger">
-        <div class="edu-row">
-          <div class="edu-cell">
-            <div class="edu-year">2026</div>
-            <div class="edu-range">2026 - 2030 (expected)</div>
-          </div>
-          <div class="edu-cell">
-            <h3 class="edu-school">California State University, Fullerton</h3>
-            <p class="edu-degree">B.S. Computer Science, Cybersecurity Concentration</p>
-          </div>
-          <div class="edu-cell">
-            <p class="edu-focus-text">C++, debugging, and Mathematical Structures.</p>
-          </div>
-        </div>
-
-        <div class="edu-row">
-          <div class="edu-cell">
-            <div class="edu-year">2022</div>
-            <div class="edu-range">2022 - 2026</div>
-          </div>
-          <div class="edu-cell">
-            <h3 class="edu-school">International Polytechnic High School</h3>
-            <p class="edu-degree">High School Diploma</p>
-          </div>
-          <div class="edu-cell">
-            <p class="edu-focus-text">Calculus I and Discrete Math.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section-band">
-      <div class="band-header">
-        <span class="idx">04 / Skills</span>
-        <span class="meta">What I work with</span>
-      </div>
-
-      <div class="skills-rack">
-        <div class="skill-unit bento-card">
-          <div class="skill-head">
-            <h3>Languages</h3>
-            <span>01</span>
-          </div>
-          <ul class="skill-list">
-            <li>C++</li>
-            <li>Python</li>
-            <li>HTML / CSS</li>
-          </ul>
-        </div>
-
-        <div class="skill-unit bento-card">
-          <div class="skill-head">
-            <h3>Tools</h3>
-            <span>02</span>
-          </div>
-          <ul class="skill-list">
-            <li>Git / GitHub</li>
-            <li>VS Code</li>
-            <li>Linux</li>
-          </ul>
-        </div>
-
-        <div class="skill-unit bento-card">
-          <div class="skill-head">
-            <h3>Security</h3>
-            <span>03</span>
-          </div>
-          <ul class="skill-list">
-            <li>HackTheBox</li>
-            <li>TryHackMe</li>
-            <li>Security+ (studying)</li>
-          </ul>
-        </div>
-
-        <div class="skill-unit bento-card">
-          <div class="skill-head">
-            <h3>Learning</h3>
-            <span>04</span>
-          </div>
-          <ul class="skill-list">
-            <li>Networking</li>
-            <li>Red Team</li>
-            <li>Bash</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section-band">
-      <div class="band-header">
-        <span class="idx">05 / Contact</span>
-        <span class="meta">Get in touch</span>
-      </div>
-
-      <div class="contact-stage">
-        <p class="contact-intro">Let's connect. Open to internships, projects, and people in the security space.</p>
-        <a href="mailto:housam.nehme@gmail.com" class="contact-email-display">housam.nehme@gmail.com</a>
-        <div class="contact-bar">
-          <button type="button" class="btn-ghost" id="copy-email">Copy email</button>
-          <a href="https://github.com/housam-nehme" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            <span>GitHub</span>
-            <span class="ghost-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.linkedin.com/in/housam-mohamad-ali-nehme-220696306/" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            <span>LinkedIn</span>
-            <span class="ghost-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>designed &amp; built by housam / housamcs.dev</span>
-      <span>2026</span>
-    </footer>
-
-  </main>
-
-  <script>
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const nav = document.getElementById('site-nav');
-
-    const syncNav = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
-    };
-    syncNav();
-    window.addEventListener('scroll', syncNav, { passive: true });
-
-    const hero = document.getElementById('hero');
-    const bentoCards = document.querySelectorAll('.bento-card');
-    const wipeTargets = document.querySelectorAll('[data-wipe]');
-
-    if (prefersReducedMotion) {
-      hero.classList.add('hero-ready');
-      bentoCards.forEach((card) => card.classList.add('revealed'));
-      wipeTargets.forEach((el) => el.classList.add('revealed'));
-    } else {
-      requestAnimationFrame(() => {
-        hero.classList.add('hero-ready');
-      });
-
-      const bentoObserver = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.filter((entry) => entry.isIntersecting);
-          visible.forEach((entry, index) => {
-            const el = entry.target;
-            el.style.transitionDelay = `${index * 60}ms`;
-            el.classList.add('revealed');
-            bentoObserver.unobserve(el);
-          });
-        },
-        { threshold: 0.15 }
-      );
-
-      bentoCards.forEach((card) => bentoObserver.observe(card));
-
-      const wipeObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('revealed');
-              wipeObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-
-      wipeTargets.forEach((el) => wipeObserver.observe(el));
-    }
-
-    const copyBtn = document.getElementById('copy-email');
-    if (copyBtn && navigator.clipboard) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('housam.nehme@gmail.com').then(() => {
-          copyBtn.textContent = 'Copied';
-          setTimeout(() => {
-            copyBtn.textContent = 'Copy email';
-          }, 1800);
-        });
-      });
-    }
-  </script>
-
-</body>
-</html>
+        <article class="project-feature">

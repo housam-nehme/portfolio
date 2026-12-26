@@ -814,29 +814,15 @@
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
-      opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: scale(0.98);
       transition:
-        clip-path 620ms var(--ease),
-        transform 620ms var(--ease),
-        opacity 420ms var(--ease),
-        border-color 250ms var(--ease);
-      will-change: clip-path, transform, opacity;
+        transform 240ms var(--ease),
+        border-color 240ms var(--ease);
+      will-change: transform;
     }
 
-    .skill-unit.revealed {
-      opacity: 1;
-      clip-path: inset(0 0 0 0);
-      transform: scale(1);
-    }
-
-    .skill-unit.revealed:hover {
+    .skill-unit:hover {
       transform: translateY(-4px);
       border-color: var(--border-bright);
-      transition:
-        transform 240ms var(--ease) 0ms,
-        border-color 240ms var(--ease) 0ms;
     }
 
     .skill-head {
@@ -1100,7 +1086,6 @@
       .strip-cell,
       .dossier-row,
       .edu-row,
-      .skill-unit,
       .contact-email-display {
         opacity: 1 !important;
         transform: none !important;
@@ -1344,7 +1329,7 @@
       </div>
 
       <div class="skills-rack">
-        <div class="skill-unit" data-curtain>
+        <div class="skill-unit">
           <div class="skill-head">
             <h3>Languages</h3>
             <span>01</span>
@@ -1356,7 +1341,7 @@
           </ul>
         </div>
 
-        <div class="skill-unit" data-curtain>
+        <div class="skill-unit">
           <div class="skill-head">
             <h3>Tools</h3>
             <span>02</span>
@@ -1368,7 +1353,7 @@
           </ul>
         </div>
 
-        <div class="skill-unit" data-curtain>
+        <div class="skill-unit">
           <div class="skill-head">
             <h3>Security</h3>
             <span>03</span>
@@ -1380,7 +1365,7 @@
           </ul>
         </div>
 
-        <div class="skill-unit" data-curtain>
+        <div class="skill-unit">
           <div class="skill-head">
             <h3>Learning</h3>
             <span>04</span>
@@ -1433,7 +1418,6 @@
     const navLinks = document.querySelectorAll('.nav-links a');
     const sections = document.querySelectorAll('main section[id]');
     const revealEls = document.querySelectorAll('[data-reveal]');
-    const curtainEls = document.querySelectorAll('[data-curtain]');
     const wipeTargets = document.querySelectorAll('[data-wipe]');
     const parallaxBoxes = document.querySelectorAll('[data-parallax]');
 
@@ -1485,7 +1469,6 @@
     if (prefersReducedMotion) {
       hero.classList.add('hero-ready');
       revealEls.forEach((el) => el.classList.add('revealed'));
-      curtainEls.forEach((el) => el.classList.add('revealed'));
       wipeTargets.forEach((el) => el.classList.add('revealed'));
     } else {
       requestAnimationFrame(() => {
@@ -1504,19 +1487,6 @@
         { threshold: 0.2 }
       );
       revealEls.forEach((el) => revealObserver.observe(el));
-
-      const curtainObserver = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.filter((e) => e.isIntersecting);
-          visible.forEach((entry, i) => {
-            entry.target.style.transitionDelay = `${i * 75}ms`;
-            entry.target.classList.add('revealed');
-            curtainObserver.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.15 }
-      );
-      curtainEls.forEach((el) => curtainObserver.observe(el));
 
       const wipeObserver = new IntersectionObserver(
         (entries) => {
